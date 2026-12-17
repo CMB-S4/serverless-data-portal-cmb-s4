@@ -4,6 +4,18 @@
 <meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | strip_newlines | truncate: 160 }}{% endif %}">
 <meta name="keywords" content="{{page.tags}}{% if page.tags %}, {% endif %} {{page.keywords}}">
 <title>{{ page.title }} | {{ site.site_title }}</title>
+<!-- The CMB-S4 Data Portal moved to CMBdata (https://cmbdata.org), redirect every page to the same path there. -->
+{% if page.url == "/" or page.url == "/index.html" %}
+<link rel="canonical" href="https://cmbdata.org/">
+{% else %}
+<link rel="canonical" href="https://cmbdata.org{{ page.url }}">
+{% endif %}
+<script>
+  if (window.location.hostname !== "cmbdata.org") {
+    window.location.replace("https://cmbdata.org" + window.location.pathname + window.location.search + window.location.hash);
+  }
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://cmbdata.org/"></noscript>
 <link rel="stylesheet" href="{{ "css/syntax.css" }}">
 
 <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
